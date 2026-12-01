@@ -3705,5 +3705,175 @@ ACT.spstop=()=>{const had=SPK.r;spStop(false)};
 {const _r=window.render;window.render=function(){if(V&&V.v!=="speak"&&SPK.r)spStop(true);_r()}}
 </script>
 
+<style>
+/* ===== Weihnachts-Edition 2.0: echte Bild-Puzzles ===== */
+.xm2{margin-top:14px;border-radius:24px;overflow:hidden;background:#13203f;color:#fff;box-shadow:0 14px 34px #0005}
+.xm2 .hero{position:relative;height:190px;background:linear-gradient(180deg,#0f2a5c,#1b3d7a);overflow:hidden}
+.xm2 .hero .lights{position:absolute;left:-10px;right:-10px;top:0;height:40px}
+.xm2 .hero .crew{position:absolute;left:0;right:0;bottom:-6px;display:flex;justify-content:center;align-items:flex-end;gap:2px}
+.xm2 .hero .crew>span{transform-origin:bottom center;animation:bob 2.4s ease-in-out infinite}
+.xm2 .hero .crew>span:nth-child(2n){animation-delay:.4s}.xm2 .hero .crew>span:nth-child(3n){animation-delay:.8s}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-2deg)}}
+.xm2 .days{position:absolute;top:12px;left:50%;transform:translateX(-50%);background:#ffffff22;border-radius:999px;padding:5px 12px;font-weight:900;font-size:13px;color:#ffd84a;z-index:2;white-space:nowrap}
+.xm2 .xsec{padding:16px 16px 4px}
+.xm2 .xlab{font-size:12.5px;font-weight:900;letter-spacing:.8px;color:#8ea3c9;display:flex;justify-content:space-between}
+.xm2 h3{color:#fff;margin:6px 0 0;font-size:19px;line-height:1.25}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.tier{border:2px solid #2c3d63;border-radius:18px;overflow:hidden;text-align:center;background:#182a50}
+.tier .tp{padding:14px 0 10px;display:flex;justify-content:center}
+.tier .tile{width:64px;height:64px;border-radius:14px;background:#3d8bff;box-shadow:0 4px 0 #1f5fc2;display:flex;align-items:center;justify-content:center}
+.tier .tile svg{width:38px;height:38px}
+.tier.got .tile{background:linear-gradient(135deg,#ffcc33,#ff9a18);box-shadow:0 4px 0 #b86a00}
+.tier .bt{background:#11203f;padding:10px;min-height:42px;display:flex;align-items:center;justify-content:center}
+.tier .pb{width:100%;height:12px;border-radius:8px;background:#2a3b60;overflow:hidden}
+.tier .pb i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#6fb6ff,#3d8bff)}
+.tier .ck{width:26px;height:26px;border-radius:50%;background:#3d8bff;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:15px}
+.tierl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center;margin-top:6px;font-weight:800;color:#b7c5e0;font-size:14px}
+.xbtn{display:block;width:100%;margin-top:14px;padding:15px;border-radius:16px;border:0;font-weight:900;font-size:16px;letter-spacing:.6px;background:#6fbcff;color:#0c2246;box-shadow:0 4px 0 #3f8fd6}
+.xbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #3f8fd6}
+.xbtn.o{background:none;border:2px solid #2c3d63;color:#6fbcff;box-shadow:0 3px 0 #2c3d63}
+.pzl{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.pzc{border:0;background:none;padding:0;color:#fff;text-align:center;position:relative}
+.pzc .fr{border:2px solid #2c3d63;border-radius:18px;overflow:hidden;background:#182a50;position:relative}
+.pzc.epic .fr{border-color:#7b5cd6}
+.pzc .ep{position:absolute;top:-10px;left:50%;transform:translateX(-50%);z-index:3;background:#7b5cd6;color:#ffd84a;font-weight:900;font-size:11px;letter-spacing:.8px;border-radius:8px;padding:3px 8px;white-space:nowrap}
+.pzc .pb{height:12px;border-radius:8px;background:#2a3b60;margin-top:10px;overflow:hidden}
+.pzc .pb i{display:block;height:100%;background:linear-gradient(90deg,#6fb6ff,#3d8bff);border-radius:8px;min-width:12px}
+.pzc.done .pb i{background:linear-gradient(90deg,#7ee36b,#38c172)}
+.pzc .nm{font-weight:900;margin-top:6px;color:#b7c5e0;font-size:14.5px}
+.pzc.cur .fr{box-shadow:0 0 0 3px #ffd84a}
+.pzpic{position:relative;overflow:hidden}
+.pzpic .in{position:absolute;left:0;top:0;width:300px;height:300px;transform-origin:0 0}
+.pzpic .bg,.pzpic .jg{position:absolute;inset:0;width:300px;height:300px}
+.pzpic .who{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%)}
+.pzpic .jg path.m{fill:#1a2a52;stroke:#0f1b38;stroke-width:1.5}
+.pzpic .jg path.g{fill:none;stroke:#ffffff40;stroke-width:1.2}
+.pzpic .jg path.nw{fill:#1a2a52;animation:pfade 1.2s ease-out .5s forwards}
+@keyframes pfade{to{fill-opacity:0;stroke-opacity:.25}}
+.pzpic .jg .pi{fill:#ffffff14}
+.xhp{display:flex;align-items:center;gap:14px;margin-top:12px;background:#182a50;border:2px solid #2c3d63;border-radius:18px;padding:14px}
+.xhp .ic{font-size:44px;flex:none}
+.xhp .pb{height:12px;border-radius:8px;background:#2a3b60;margin-top:8px;overflow:hidden}
+.xhp .pb i{display:block;height:100%;background:linear-gradient(90deg,#ffd84a,#ff9a18)}
+.xmcal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:10px}
+.xmcal div{aspect-ratio:1;border-radius:10px;background:#182a50;border:1px solid #2c3d63;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#8ea3c9}
+.xmcal div.d{background:linear-gradient(135deg,#38c172,#1e9b57);color:#fff;border-color:transparent}
+.xmcal div.t{box-shadow:0 0 0 2px #ffd84a;color:#fff}
+.pzmod{text-align:center}
+.pzmod .big{margin:8px auto 0;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px #0006}
+.pzfly{animation:pfly .7s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pfly{from{transform:scale(.2) rotate(-40deg);opacity:0}to{transform:none;opacity:1}}
+</style>
+<script>
+/* ---------- neue Outfits (eigene Zeichnungen) ---------- */
+const SVG_BOW=`<svg viewBox="0 0 100 64"><path d="M50 40 C30 10 6 14 10 34 C13 48 36 46 50 40Z" fill="#ff7ab8" stroke="#c94585" stroke-width="3"/><path d="M50 40 C70 10 94 14 90 34 C87 48 64 46 50 40Z" fill="#b57bff" stroke="#7c4bd1" stroke-width="3"/><path d="M44 40 L34 62 L44 58 L48 62 L50 42Z" fill="#ff7ab8"/><path d="M56 40 L66 62 L56 58 L52 62 L50 42Z" fill="#b57bff"/><circle cx="50" cy="40" r="9" fill="#ffd84a" stroke="#d6a21a" stroke-width="3"/></svg>`;
+const SVG_BEANIE=`<svg viewBox="0 0 100 74"><circle cx="50" cy="10" r="10" fill="#cfe8ff"/><path d="M10 56 C10 22 30 12 50 12 C70 12 90 22 90 56Z" fill="#3d7bff"/><path d="M28 24 L34 46 M50 16 L50 46 M72 24 L66 46" stroke="#2e5fd1" stroke-width="5" stroke-linecap="round"/><rect x="6" y="50" width="88" height="18" rx="9" fill="#ffd84a"/><rect x="22" y="52" width="24" height="14" rx="7" fill="#ff9a3c" stroke="#26335c" stroke-width="3"/><rect x="54" y="52" width="24" height="14" rx="7" fill="#ff9a3c" stroke="#26335c" stroke-width="3"/><rect x="46" y="56" width="8" height="5" fill="#26335c"/></svg>`;
+const SVG_SCARF_Y=SVG_SCARF.replace(/#d61f2c/g,"#ffd84a").replace(/#1e8f4e/g,"#ff8ab8");
+const SVG_MUG=`<svg viewBox="0 0 100 84"><path d="M14 40 L20 82 L80 82 L86 40Z" fill="#e23b3b"/><path d="M86 48 C100 48 100 70 84 70" fill="none" stroke="#e23b3b" stroke-width="7"/><g fill="#fff"><path d="M36 58 l3 6 l6 -3 l-3 6 l6 3 l-6 3 l3 6 l-6 -3 l-3 6 l-3 -6 l-6 3 l3 -6 l-6 -3 l6 -3 l-3 -6 l6 3Z" transform="translate(-6 -8) scale(.8)"/><path d="M36 58 l3 6 l6 -3 l-3 6 l6 3 l-6 3 l3 6 l-6 -3 l-3 6 l-3 -6 l-6 3 l3 -6 l-6 -3 l6 -3 l-3 -6 l6 3Z" transform="translate(34 -8) scale(.8)"/></g>
+ <path d="M10 42 C8 26 22 22 28 26 C30 12 48 10 54 20 C62 10 82 14 80 28 C92 28 94 40 88 44Z" fill="#fff8ee"/><g stroke-width="3.5" stroke-linecap="round"><path d="M30 30 l5 -2" stroke="#ff5d73"/><path d="M46 24 l4 3" stroke="#3d8bff"/><path d="M60 30 l5 -1" stroke="#38c172"/><path d="M72 24 l3 4" stroke="#ffd84a"/><path d="M40 36 l4 1" stroke="#b57bff"/></g><rect x="74" y="2" width="6" height="34" rx="3" fill="#8b5a2b" transform="rotate(18 77 20)"/></svg>`;
+const SVG_GINGER=`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="#b9733a" stroke-width="13"/><path d="M50 6 a44 44 0 0 1 0 0" /><circle cx="50" cy="50" r="44" fill="none" stroke="#fff" stroke-width="2.5" stroke-dasharray="6 5"/><circle cx="34" cy="8" r="6" fill="#3d8bff" stroke="#fff" stroke-width="2"/><circle cx="66" cy="8" r="6" fill="#3d8bff" stroke="#fff" stroke-width="2"/><path d="M86 22 a8 8 0 0 1 10 10 a6 6 0 0 0 -10 -10Z" fill="#13203f"/></svg>`;
+const SVG_BOWTIE=`<svg viewBox="0 0 60 30"><path d="M30 15 L4 3 L4 27Z M30 15 L56 3 L56 27Z" fill="#38c172" stroke="#1e8f4e" stroke-width="2.5" stroke-linejoin="round"/><circle cx="30" cy="15" r="6" fill="#1e8f4e"/></svg>`;
+const SVG_SNOWHOOD=`<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="44" fill="none" stroke="#eef6ff" stroke-width="14"/><circle cx="50" cy="52" r="44" fill="none" stroke="#bcd8f5" stroke-width="2" stroke-dasharray="2 9"/></svg>`;
+const SVG_TOPHAT=`<svg viewBox="0 0 100 70"><rect x="26" y="4" width="48" height="50" rx="6" fill="#26335c"/><rect x="26" y="36" width="48" height="10" fill="#e23b3b"/><path d="M64 36 l6 -8 l4 8" fill="#38c172"/><rect x="8" y="52" width="84" height="12" rx="6" fill="#26335c"/></svg>`;
+const SVG_SCARF_B=SVG_SCARF.replace(/#d61f2c/g,"#3d8bff").replace(/#1e8f4e/g,"#bfe0ff");
+Object.assign(OUTFITS,{schleife:{name:"Schleifchen",ic:"🎀"},ski:{name:"Schneeflitzer",ic:"🎿"},kakao:{name:"Kakao",ic:"☕"},lebkuchen:{name:"Krümel",ic:"🍪"},schneemann:{name:"Schneemann",ic:"⛄"}});
+window.avaHTML=(function(orig){return function(a,size){a=a||{};size=size||44;const o=a.outfit;const NEW=["schleife","ski","kakao","lebkuchen","schneemann"];if(!NEW.includes(o))return orig(a,size);
+ const base=orig(Object.assign({},a,{outfit:""}),size);let ov="";const s=size;
+ if(o==="schleife")ov=`<span class="ofit" style="top:-${s*.46}px;left:${s*.02}px;width:${s*.96}px">${SVG_BOW}</span>`;
+ if(o==="ski")ov=`<span class="ofit" style="top:-${s*.42}px;left:${s*.0}px;width:${s*1}px">${SVG_BEANIE}</span><span class="ofit" style="bottom:-${s*.12}px;left:${s*.02}px;width:${s*.96}px">${SVG_SCARF_Y}</span>`;
+ if(o==="kakao")ov=`<span class="ofit" style="top:-${s*.6}px;left:${s*.02}px;width:${s*.96}px">${SVG_MUG}</span>`;
+ if(o==="lebkuchen")ov=`<span class="ofit" style="top:-${s*.16}px;left:-${s*.16}px;width:${s*1.32}px">${SVG_GINGER}</span><span class="ofit" style="bottom:-${s*.16}px;left:${s*.27}px;width:${s*.46}px">${SVG_BOWTIE}</span>`;
+ if(o==="schneemann")ov=`<span class="ofit" style="top:-${s*.17}px;left:-${s*.16}px;width:${s*1.32}px">${SVG_SNOWHOOD}</span><span class="ofit" style="top:-${s*.58}px;left:${s*.22}px;width:${s*.56}px">${SVG_TOPHAT}</span><span class="ofit" style="bottom:-${s*.12}px;left:${s*.02}px;width:${s*.96}px">${SVG_SCARF_B}</span>`;
+ return base.replace(/<\/span>$/,ov+"</span>")}})(window.avaHTML);
+
+/* ---------- Puzzles ---------- */
+const XPUZ=[{k:"schleife",n:"Schleifchen",r:2,c:2,bg:["#ff9ac9","#b57bff"]},{k:"ski",n:"Schneeflitzer",r:2,c:3,bg:["#7cc4ff","#3d7bff"]},{k:"kakao",n:"Kakao",r:2,c:3,bg:["#ffb38a","#e23b3b"]},
+ {k:"wichtel",n:"Wichtel",r:2,c:3,bg:["#7ee3a0","#1e9b57"]},{k:"rentier",n:"Rentier",r:2,c:3,bg:["#d9b48a","#8b5a2b"]},
+ {k:"lebkuchen",n:"Krümel",r:3,c:3,epic:1,bg:["#f0c08a","#b9733a"]},{k:"schneemann",n:"Schneemann",r:3,c:3,epic:1,bg:["#dff0ff","#7cb4ff"]},{k:"coins",n:"1000 Münzen",r:2,c:3,bg:["#ffe07a","#ff9a18"]}];
+let acc=0;XPUZ.forEach(p=>{p.size=p.r*p.c;p.from=acc;acc+=p.size;p.to=acc});const XTOTAL=acc;
+function xPieces(){return (P.xmas&&P.xmas.pieces)||0}
+function puzGot(p){return Math.max(0,Math.min(p.size,xPieces()-p.from))}
+function curPuz(){return XPUZ.find(p=>puzGot(p)<p.size)||null}
+function seeded(n,seed){const a=[...Array(n).keys()];let s=seed*9301+49297;for(let i=n-1;i>0;i--){s=(s*9301+49297)%233280;const j=Math.floor(s/233280*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function edgePts(ax,ay,bx,by,s){const dx=bx-ax,dy=by-ay;const nx=-dy,ny=dx;const P=(t,h)=>`${(ax+dx*t+nx*h*s).toFixed(1)} ${(ay+dy*t+ny*h*s).toFixed(1)}`;
+ if(!s)return ` L${bx} ${by}`;return ` L${P(.36,0)} C${P(.42,0)} ${P(.28,.2)} ${P(.5,.22)} C${P(.72,.2)} ${P(.58,0)} ${P(.64,0)} L${bx} ${by}`}
+function jigsaw(p){const R=p.r,C=p.c,W=300/C,H=300/R;const sd=XPUZ.indexOf(p)+3;let s=sd*7;const rnd=()=>{s=(s*9301+49297)%233280;return s/233280<.5?1:-1};
+ const hv=[],vh=[];for(let r=0;r<R;r++){hv[r]=[];for(let c=0;c<C-1;c++)hv[r][c]=rnd()}for(let r=0;r<R-1;r++){vh[r]=[];for(let c=0;c<C;c++)vh[r][c]=rnd()}
+ const out=[];for(let r=0;r<R;r++)for(let c=0;c<C;c++){const x0=c*W,y0=r*H,x1=x0+W,y1=y0+H;let d=`M${x0} ${y0}`;
+  d+=edgePts(x0,y0,x1,y0,r===0?0:vh[r-1][c]);d+=edgePts(x1,y0,x1,y1,c===C-1?0:-hv[r][c]);d+=edgePts(x1,y1,x0,y1,r===R-1?0:-vh[r][c]);d+=edgePts(x0,y1,x0,y0,c===0?0:hv[r][c-1]);out.push({d:d+"Z",cx:x0+W/2,cy:y0+H/2})}return out}
+function sceneBG(p){const[a,b]=p.bg;let st="";let s=XPUZ.indexOf(p)*13+5;const r=()=>{s=(s*9301+49297)%233280;return s/233280};for(let i=0;i<26;i++)st+=`<circle cx="${(r()*300).toFixed(0)}" cy="${(r()*170).toFixed(0)}" r="${(r()*2+.6).toFixed(1)}" fill="#fff" opacity="${(r()*.6+.3).toFixed(2)}"/>`;
+ const bulbs=["#ff5d73","#ffd84a","#38c172","#3d8bff","#b57bff","#ff9a18"];let lights=`<path d="M-5 12 Q40 40 80 16 T160 18 T240 14 T310 20" fill="none" stroke="#1e3a2a" stroke-width="2.5"/>`;for(let i=0;i<11;i++){const x=i*29+4,y=16+Math.sin(i*1.3)*9+10;lights+=`<ellipse cx="${x}" cy="${y}" rx="5" ry="8" fill="${bulbs[i%6]}" transform="rotate(${(i%2?14:-14)} ${x} ${y})"/><circle cx="${x}" cy="${y}" r="11" fill="${bulbs[i%6]}" opacity=".18"/>`}
+ return `<svg class="bg" viewBox="0 0 300 300"><defs><linearGradient id="g${p.k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132a5e"/><stop offset="1" stop-color="#2b4e94"/></linearGradient><radialGradient id="h${p.k}" cx=".5" cy=".55" r=".45"><stop offset="0" stop-color="${a}" stop-opacity=".9"/><stop offset="1" stop-color="${b}" stop-opacity="0"/></radialGradient></defs>
+ <rect width="300" height="300" fill="url(#g${p.k})"/>${st}<circle cx="150" cy="165" r="130" fill="url(#h${p.k})"/>
+ <path d="M0 250 C60 225 110 240 160 232 C220 222 260 236 300 228 L300 300 L0 300Z" fill="#eaf4ff"/><path d="M0 268 C80 252 170 270 300 256 L300 300 L0 300Z" fill="#cfe2fb"/>
+ <g fill="#fff" opacity=".85"><text x="22" y="200" font-size="18">❄</text><text x="262" y="120" font-size="14">❄</text><text x="250" y="210" font-size="20">❄</text><text x="40" y="96" font-size="12">❄</text></g>${lights}</svg>`}
+function puzPic(p,S,opts){opts=opts||{};const got=opts.got!=null?opts.got:puzGot(p);const order=seeded(p.size,XPUZ.indexOf(p)+1);const have=new Set(order.slice(0,got));const nw=opts.nw!=null?order[opts.nw]:-1;
+ const who=p.k==="coins"?`<div class="who" style="font-size:120px;line-height:1;filter:drop-shadow(0 8px 10px #0005)">💰</div><div class="who" style="top:78%;font-size:46px;letter-spacing:-14px">🪙🪙🪙🪙</div>`
+  :`<div class="who">${avaHTML(Object.assign({},P.ava,{outfit:p.k,acc:""}),132)}</div>`;
+ const pcs=jigsaw(p);const jg=pcs.map((q,i)=>i===nw?`<path class="nw" d="${q.d}"/>`:have.has(i)?`<path class="g" d="${q.d}"/>`:`<path class="m" d="${q.d}"/><path class="pi" transform="translate(${q.cx-9} ${q.cy-9}) scale(.75)" d="${PIECE_D}"/>`).join("");
+ return `<div class="pzpic" style="width:${S}px;height:${S}px"><div class="in" style="transform:scale(${S/300})">${sceneBG(p)}${who}<svg class="jg" viewBox="0 0 300 300">${jg}</svg></div></div>`}
+const PIECE_D="M4 8 h6 a4 4 0 1 1 6 0 h6 v6 a4 4 0 1 0 0 6 v6 h-18Z";
+const PIECE_ICON=`<svg viewBox="0 0 28 28"><path d="M4 8 h6 a4 4 0 1 1 6 0 h6 v6 a4 4 0 1 0 0 6 v6 h-18Z" fill="#fff"/></svg>`;
+
+/* ---------- Lektionen & tägliche Belohnungen ---------- */
+function lessonsToday(){const g=k=>dly(k);return g("tests")+g("exams")+g("videos")+g("flights")+Math.floor(g("prac")/5)+Math.floor(g("vocab")/10)+Math.floor(g("speak")/5)+Math.floor(g("cards")/10)+g("les")}
+const TIERS=[1,3,5];
+function xTierCheck(){if(!P||!isXmas())return;const X=P.xmas||(P.xmas={pieces:0,done:{}});X.tier=X.tier||{};const d=today();const got=X.tier[d]||[];const L=lessonsToday();let add=0;
+ TIERS.forEach((n,i)=>{if(L>=n&&!got[i]){got[i]=1;add++}});if(!add)return;X.tier[d]=got;givePieces(add,"Tägliche Belohnung")}
+function givePieces(n,why){const X=P.xmas;const before=X.pieces||0;const p0=curPuz();X.pieces=before+n;save();
+ const p=p0||XPUZ[XPUZ.length-1];const gotNow=puzGot(p);const nwIdx=Math.max(0,Math.min(p.size,gotNow)-1);
+ const done=XPUZ.filter(q=>before<q.to&&X.pieces>=q.to);
+ setTimeout(()=>{showModal(`<div class="pzmod"><div class="pzfly" style="display:inline-block">${PIECE_ICON.replace('<svg','<svg style="width:46px;height:46px"').replace('fill="#fff"','fill="#3d8bff"')}</div><h2 style="margin:6px 0 2px">+${n} Puzzleteil${n>1?"e":""}!</h2><p class="mut sm" style="margin:0">${esc(why)} · Puzzle „${esc(p.n)}“: ${Math.min(p.size,gotNow)} / ${p.size}</p>
+  <div class="big" style="width:260px">${puzPic(p,260,{got:Math.min(p.size,gotNow),nw:nwIdx})}</div>
+  <button class="btn fire full" style="margin-top:14px" data-a="${done.length?"xdone":"closeModal"}" data-x="${done.length?done[0].k:""}">${done.length?"Puzzle fertig! 🎉":"Super!"}</button></div>`);try{confetti(60)}catch(e){}},400)}
+function xDoneModal(k){const p=XPUZ.find(q=>q.k===k);const X=P.xmas;X.outfits=X.outfits||[];
+ if(k==="coins"){if(!X.coinsGot){X.coinsGot=1;P.coins+=1000;save()}showModal(`<div class="pzmod"><div class="big" style="width:240px">${puzPic(p,240)}</div><h2 style="margin-top:12px">💰 +1000 Münzen!</h2><p class="mut">Du hast das Münz-Puzzle geschafft.</p><button class="btn fire full" data-a="closeModal">Juhu! 🎉</button></div>`);try{confetti(160)}catch(e){};return}
+ if(!X.outfits.includes(k)){X.outfits.push(k);save()}
+ showModal(`<div class="pzmod"><div class="big" style="width:240px">${puzPic(p,240)}</div><h2 style="margin-top:12px">${OUTFITS[k].ic} Outfit „${esc(p.n)}“ freigeschaltet!</h2><p class="mut">Das Puzzle ist komplett.</p><button class="btn fire full" data-a="wearOutfit" data-x="${k}">Jetzt anziehen!</button><button class="btn ghost full" style="margin-top:8px" data-a="closeModal">Später</button></div>`);try{confetti(180)}catch(e){}
+ if(XPUZ.every(q=>xPieces()>=q.to)&&!X.main){X.main=1;save();setTimeout(()=>{try{giveTrophy("xmas",null,"")}catch(e){}},2500)}}
+ACT.xdone=k=>{closeModal();setTimeout(()=>xDoneModal(k),200)};
+/* alte Logik: Outfits jetzt pro Puzzle */
+window.checkOutfits=function(){const X=P.xmas;X.outfits=X.outfits||[];XPUZ.forEach(p=>{if(p.k!=="coins"&&xPieces()>=p.to&&!X.outfits.includes(p.k)){X.outfits.push(p.k);save()}})};
+try{TROPHY.xmas={i:"🌟",n:"Weihnachtsstern",d:"Alle Weihnachts-Puzzles gelöst"}}catch(e){}
+/* Lektionen: auch Schach-Partien, Duelle und Lerneinheiten zählen */
+{const _ce=window.cpuEnd;if(_ce)window.cpuEnd=function(res){_ce(res);bump("les")}}
+{const _sc=window.sessCheck;if(_sc)window.sessCheck=function(){const S=window.SESS;const was=S&&S.done;_sc();if(S&&!was&&S.done)bump("les")}}
+{const _b=window.bump;window.bump=function(k,n){_b(k,n);try{xTierCheck()}catch(e){}}}
+setInterval(()=>{try{if(P&&isXmas()&&!$("#modal").innerHTML)xTierCheck()}catch(e){}},4000);
+
+/* ---------- Ansicht ---------- */
+function hoursLeft(){const n=new Date();const m=new Date(n);m.setHours(24,0,0,0);const h=Math.floor((m-n)/36e5);return h>0?h+" STD":Math.ceil((m-n)/6e4)+" MIN"}
+VIEWS.xmas=(function(orig){return function(){if(!isXmas())return orig();const X=P.xmas||(P.xmas={pieces:0,done:{}});const d=xDay();const L=lessonsToday();const tg=(X.tier||{})[today()]||[];
+ const cur=curPuz();const left=31-d;const crew=["schleife","ski","kakao","wichtel","rentier","lebkuchen","schneemann"];
+ const tk=xTask(d);const tdone=X.done&&X.done["d"+d];const tprog=Math.min(tk.n,dly(tk.k));
+ let cal="";const lead=(new Date(new Date().getFullYear(),11,1).getDay()+6)%7;for(let i=0;i<lead;i++)cal+=`<span></span>`;for(let i=1;i<=31;i++)cal+=`<div class="${X.done&&X.done["d"+i]||((X.tier||{})[new Date().getFullYear()+"-12-"+String(i).padStart(2,"0")]||[]).length?"d":""} ${i===d?"t":""}">${i}</div>`;
+ return `<div class="xm2"><div class="hero"><div class="days">⏱ ${left} ${left===1?"TAG":"TAGE"}</div>${sceneBG(XPUZ[3]).replace('class="bg"','class="bg" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="xMidYMid slice"')}
+  <div class="crew">${crew.map((k,i)=>`<span style="margin-bottom:${[6,14,22,30,22,14,6][i]}px">${avaHTML(Object.assign({},P.ava,{outfit:k,acc:""}),[42,48,54,62,54,48,42][i])}</span>`).join("")}</div></div>
+ <div class="xsec"><div class="xlab"><span>TÄGLICHE BELOHNUNGEN</span><span>⏱ ${hoursLeft()}</span></div><h3>Mach Lektionen, um dir Puzzleteile zu verdienen</h3>
+  <div class="tiers">${TIERS.map((n,i)=>`<div class="tier ${tg[i]?"got":""}"><div class="tp"><div class="tile">${PIECE_ICON}</div></div><div class="bt">${tg[i]?`<span class="ck">✓</span>`:`<div class="pb"><i style="width:${Math.min(100,L/n*100)}%"></i></div>`}</div></div>`).join("")}</div>
+  <div class="tierl">${TIERS.map(n=>`<span>${n} ${n===1?"Lektion":"Lektionen"}</span>`).join("")}</div>
+  <p class="sm" style="color:#8ea3c9;margin:10px 0 0">Heute: <b style="color:#fff">${L} ${L===1?"Lektion":"Lektionen"}</b> · 1 Lektion = Mini-Test, Lernvideo, Lerneinheit, Fokus-Flug, Schach-Partie, 10 Vokabeln, 5 Übungen …</p>
+  <button class="xbtn" data-a="sessgo">LEKTION STARTEN</button>
+  <button class="xbtn o" data-a="xmore">MEHR TEILE HOLEN</button>
+  ${V.xmore?`<div class="xhp" style="margin-top:12px"><span class="ic">${tk.ic}</span><div style="flex:1"><b>Bonus-Aufgabe von heute</b><div class="sm" style="color:#b7c5e0">${esc(tk.t)} → +${d===24?2:1} 🧩</div><div class="pb"><i style="width:${tdone?100:tprog/tk.n*100}%"></i></div><div class="sm" style="color:#8ea3c9;margin-top:4px">${tdone?"✅ geschafft":tk.k==="sec"?Math.floor(tprog/60)+" / "+tk.n/60+" Min":tprog+" / "+tk.n}</div></div></div>
+   <div class="xhp"><span class="ic">🎁</span><div style="flex:1"><b>Geschenk-Truhe</b><div class="sm" style="color:#b7c5e0">Jeden Tag nach dem Tagesziel – manchmal mit Puzzleteil!</div></div></div>`:""}</div>
+ <div class="xsec" style="padding-top:22px"><div class="xlab"><span>DEINE PUZZLES</span><span>🧩 ${Math.min(xPieces(),XTOTAL)} / ${XTOTAL}</span></div><h3>Sammle Puzzleteile und verdiene dir alle Outfits.</h3>
+  <div class="pzl">${XPUZ.map(p=>{const g=puzGot(p);const dn=g>=p.size;return `<button class="pzc ${p.epic?"epic":""} ${dn?"done":""} ${cur===p?"cur":""}" data-a="xpuz" data-x="${p.k}">${p.epic?`<span class="ep">EPISCH</span>`:""}<div class="fr">${puzPic(p,104)}</div><div class="pb"><i style="width:${g/p.size*100}%"></i></div><div class="nm">${esc(p.n)}</div></button>`}).join("")}</div></div>
+ <div class="xsec" style="padding-top:22px"><div class="xlab"><span>HAUPTPREIS</span></div><h3>Sammle alle ${XTOTAL} Teile</h3>
+  <div class="xhp"><span class="ic">🌟</span><div style="flex:1"><b>Weihnachtsstern-Pokal</b><div class="sm" style="color:#b7c5e0">Für dein Pokal-Regal + alle Outfits</div><div class="pb"><i style="width:${Math.min(100,xPieces()/XTOTAL*100)}%"></i></div></div></div></div>
+ <div class="xsec" style="padding:22px 16px 18px"><div class="xlab"><span>ADVENTSKALENDER</span><span>${d}. DEZEMBER</span></div><div class="xmcal">${cal}</div></div></div>${chestCard()}`}})(VIEWS.xmas);
+Object.assign(ACT,{
+ xmore:()=>{V.xmore=!V.xmore;rerender()},
+ xpuz:k=>{const p=XPUZ.find(q=>q.k===k);const g=puzGot(p);const dn=g>=p.size;const own=(P.xmas.outfits||[]).includes(k);
+  showModal(`<div class="pzmod">${p.epic?`<span class="pill" style="background:#7b5cd6;color:#ffd84a">EPISCH</span>`:""}<h2 style="margin:6px 0 2px">${p.k==="coins"?"💰":OUTFITS[k].ic} ${esc(p.n)}</h2><p class="mut sm" style="margin:0">${g} / ${p.size} Puzzleteile${!dn&&curPuz()===p?" · deine nächsten Teile landen hier":""}</p>
+   <div class="big" style="width:270px">${puzPic(p,270)}</div>
+   ${dn&&p.k!=="coins"?`<button class="btn fire full" style="margin-top:14px" data-a="wearOutfit" data-x="${k}">${P.ava.outfit===k?"Angezogen ✓":"Anziehen"}</button>`:dn?`<p style="margin-top:12px">✅ 1000 Münzen erhalten</p>`:`<p class="mut sm" style="margin-top:12px">Noch ${p.size-g} Teile – mach Lektionen! 💪</p>`}
+   <button class="btn ghost full" style="margin-top:8px" data-a="closeModal">Schließen</button></div>`)}
+});
+/* Banner auf der Startseite */
+window.xmasBanner=(function(orig){return function(){if(!isXmas())return orig();const L=lessonsToday();const tg=((P.xmas||{}).tier||{})[today()]||[];const cur=curPuz()||XPUZ[XPUZ.length-1];const n=tg.filter(Boolean).length;
+ return `<div class="card xmas" data-a="goXmas" style="cursor:pointer;display:flex;gap:12px;align-items:center">${snowHTML(8)}<div style="flex:none;border-radius:14px;overflow:hidden;position:relative">${puzPic(cur,74)}</div><div style="position:relative;flex:1;min-width:0"><b style="font-size:17px">🎄 Weihnachts-Edition</b><div class="sm" style="margin-top:3px">Heute ${n}/3 Puzzleteile · ${L} ${L===1?"Lektion":"Lektionen"}</div><div class="bar" style="margin-top:7px"><i style="width:${puzGot(cur)/cur.size*100}%"></i></div><div class="sm" style="margin-top:3px">🧩 Puzzle „${esc(cur.n)}“: ${puzGot(cur)} / ${cur.size}</div></div></div>`}})(window.xmasBanner);
+</script>
+
 </body>
 </html>
