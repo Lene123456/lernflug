@@ -1862,7 +1862,7 @@ function chestReady(){if(P.chestDay===today())return false;return P.lastGoal===t
 function chestCard(){if(P.chestDay===today())return `<div class="card center"><span style="font-size:30px">${isXmas()?"🎁":"🧰"}</span> <b>Truhe heute schon geöffnet</b><div class="mut sm">Morgen gibt es eine neue!</div></div>`;
  if(!chestReady())return `<div class="card" style="display:flex;align-items:center;gap:12px"><div style="width:60px;opacity:.5;filter:grayscale(1)">${SVG_CHEST(isXmas())}</div><div><b>Tägliche Schatztruhe 🔒</b><div class="mut sm">${isXmas()?"Schaffe die Tagesaufgabe oder dein Tagesziel":"Schaffe dein Tagesziel"} (${P.goal} Min), um sie zu öffnen!</div></div></div>`;
  return `<div class="card center" style="border-color:var(--fire2)"><b>${isXmas()?"🎁 Dein Weihnachtsgeschenk wartet!":"🧰 Deine Schatztruhe ist bereit!"}</b><div class="chest shake" data-a="chest">${SVG_CHEST(isXmas())}</div><button class="btn fire" data-a="chest">Öffnen!</button></div>`}
-function openChest(){if(!chestReady())return;const xm=isXmas();const coins=rnd(20,60)+(xm?rnd(10,40):0);const piece=xm&&Math.random()<0.25;
+function openChest(){if(!chestReady())return;const xm=isXmas();const coins=rnd(20,60)+(xm?rnd(10,40):0);const piece=false;
  P.chestDay=today();P.coins+=coins;if(piece){P.xmas.pieces=(P.xmas.pieces||0)+1;checkOutfits()}save();renderTop();
  showModal(`<div class="center"><div class="chest" id="mchest" style="width:150px">${SVG_CHEST(xm)}</div><div id="mres" style="opacity:0;transition:opacity .4s"><div class="coinburst">🪙 +${coins}</div>${piece?`<div class="coinburst">🧩 +1 Puzzleteil!</div>`:""}<h3 style="margin-top:6px">${xm?"Frohe Weihnachtszeit! 🎄":"Stark gelernt!"}</h3></div><button class="btn fire full" style="margin-top:14px" data-a="closeModal">Super!</button></div>`);
  setTimeout(()=>{const c=$("#mchest");if(c)c.classList.add("open");const r=$("#mres");if(r)r.style.opacity=1},350);rerender()}
@@ -3873,6 +3873,94 @@ Object.assign(ACT,{
 /* Banner auf der Startseite */
 window.xmasBanner=(function(orig){return function(){if(!isXmas())return orig();const L=lessonsToday();const tg=((P.xmas||{}).tier||{})[today()]||[];const cur=curPuz()||XPUZ[XPUZ.length-1];const n=tg.filter(Boolean).length;
  return `<div class="card xmas" data-a="goXmas" style="cursor:pointer;display:flex;gap:12px;align-items:center">${snowHTML(8)}<div style="flex:none;border-radius:14px;overflow:hidden;position:relative">${puzPic(cur,74)}</div><div style="position:relative;flex:1;min-width:0"><b style="font-size:17px">🎄 Weihnachts-Edition</b><div class="sm" style="margin-top:3px">Heute ${n}/3 Puzzleteile · ${L} ${L===1?"Lektion":"Lektionen"}</div><div class="bar" style="margin-top:7px"><i style="width:${puzGot(cur)/cur.size*100}%"></i></div><div class="sm" style="margin-top:3px">🧩 Puzzle „${esc(cur.n)}“: ${puzGot(cur)} / ${cur.size}</div></div></div>`}})(window.xmasBanner);
+</script>
+
+<style>
+/* ===== Puzzle-Kacheln wie bei Duolingo ===== */
+.pboard{position:relative;margin:0 auto}
+.pboard .tl{position:absolute;overflow:hidden}
+.pboard .cv{background:#1cb0f6;box-shadow:inset 0 -5px 0 #1899d6;display:flex;align-items:center;justify-content:center}
+.pboard .cv svg{width:42%;height:42%;opacity:.95}
+.pboard .rv{background:#13203f}
+.pboard .tl.flip{animation:tflip .9s ease-in-out .45s both}
+@keyframes tflip{0%{transform:rotateY(90deg) scale(.85)}60%{transform:rotateY(-10deg) scale(1.04)}100%{transform:none}}
+.pboard .cover{position:absolute;inset:0;background:#1cb0f6;display:flex;align-items:center;justify-content:center;animation:cfade .5s ease-in .35s forwards}
+@keyframes cfade{to{opacity:0}}
+.xpz{min-height:calc(100vh - 140px);margin:12px -14px 0;padding:10px 18px 30px;background:#131f2b;color:#fff;text-align:center;border-radius:24px}
+.xpz .x{display:block;font-size:34px;line-height:1;color:#fff;background:none;border:0;padding:6px 4px;text-align:left}
+.xpz .peek{position:relative;z-index:0;height:120px;display:flex;justify-content:center;align-items:flex-end;overflow:hidden;margin-top:6px}
+.xpz .peek>span{margin-bottom:-38px}
+.xpz .brd{position:relative;z-index:1}
+.xpz .pbar{position:relative;height:30px;border-radius:15px;background:#37464f;margin:22px 6px 0;overflow:hidden}
+.xpz .pbar i{position:absolute;left:0;top:0;bottom:0;background:#49c0f8;border-radius:15px;min-width:30px}
+.xpz .pbar i::after{content:"";position:absolute;left:12px;right:12px;top:6px;height:6px;border-radius:3px;background:#ffffff55}
+.xpz .pbar b{position:relative;line-height:30px;font-size:17px;color:#a8b6c0}
+.xpz h2{margin:26px 0 0;font-size:23px;line-height:1.3;color:#fff}
+.xpz h2 em{font-style:normal;color:#49c0f8}
+.xpz .more{display:block;margin:28px auto 0;background:none;border:0;color:#49c0f8;font-weight:900;font-size:16px;letter-spacing:.8px}
+.xpz .go{display:block;width:100%;margin-top:22px;padding:17px;border-radius:16px;border:0;background:#49c0f8;color:#0c2246;font-weight:900;font-size:16px;letter-spacing:.8px;box-shadow:0 5px 0 #1899d6}
+.xpz .go:active{transform:translateY(3px);box-shadow:0 2px 0 #1899d6}
+.cap3{display:flex;gap:6px;justify-content:center;margin-top:8px}
+.cap3 i{width:26px;height:26px;border-radius:8px;background:#2a3b60;display:flex;align-items:center;justify-content:center}
+.cap3 i.on{background:#ffcc33}
+.cap3 i svg{width:16px;height:16px}
+</style>
+<script>
+/* ---------- jedes Puzzle hat 9 Teile (3×3) wie bei Duolingo ---------- */
+XPUZ.splice(0,XPUZ.length,
+ {k:"schleife",n:"Schleifchen",bg:["#ff9ac9","#b57bff"]},{k:"ski",n:"Schneeflitzer",bg:["#7cc4ff","#3d7bff"]},{k:"kakao",n:"Kakao",bg:["#ffb38a","#e23b3b"]},
+ {k:"wichtel",n:"Wichtel",bg:["#7ee3a0","#1e9b57"]},{k:"rentier",n:"Rentier",bg:["#d9b48a","#8b5a2b"]},
+ {k:"lebkuchen",n:"Krümel",epic:1,bg:["#f0c08a","#b9733a"]},{k:"schneemann",n:"Schneemann",epic:1,bg:["#dff0ff","#7cb4ff"]});
+{let a=0;XPUZ.forEach(p=>{p.r=3;p.c=3;p.size=9;p.from=a;a+=9;p.to=a})}
+const xTotal=()=>XPUZ[XPUZ.length-1].to;
+/* höchstens 3 Teile pro Tag: Bonus-Aufgabe & Truhe geben keine Teile mehr */
+window.checkXmas=function(){};
+
+/* ---------- Bild hinter den Kacheln ---------- */
+function picHTML(p,S){return `<div class="pzpic" style="width:${S}px;height:${S}px"><div class="in" style="transform:scale(${S/300})">${sceneBG(p)}<div class="who">${avaHTML(Object.assign({},P.ava,{outfit:p.k,acc:""}),132)}</div></div></div>`}
+window.puzPic=function(p,S,opts){opts=opts||{};const g=opts.got!=null?opts.got:puzGot(p);const nw=opts.nw!=null?opts.nw:-1;
+ const pad=Math.round(S*.045),gap=Math.max(3,Math.round(S*.025)),I=S-2*pad,t=(I-2*gap)/3,rad=Math.round(t*.13);const pic=picHTML(p,I);let h="";
+ for(let i=0;i<9;i++){const r=Math.floor(i/3),c=i%3;const x=pad+c*(t+gap),y=pad+r*(t+gap);const st=`left:${x}px;top:${y}px;width:${t}px;height:${t}px;border-radius:${rad}px`;
+  if(i<g)h+=`<div class="tl rv ${i===nw?"flip":""}" style="${st}"><div style="position:absolute;left:${-c*(t+gap)}px;top:${-r*(t+gap)}px">${pic}</div>${i===nw?`<div class="cover">${PIECE_ICON}</div>`:""}</div>`;
+  else h+=`<div class="tl cv" style="${st}">${S>=120?PIECE_ICON:""}</div>`}
+ return `<div class="pboard" style="width:${S}px;height:${S}px;border-radius:${Math.round(S*.08)}px;background:#cfe7ee;box-shadow:0 ${Math.round(S*.045)}px 0 #a9d3dd">${h}</div>`};
+
+/* ---------- Teile vergeben (mit Kachel-Animation) ---------- */
+window.givePieces=function(n,why){const X=P.xmas;const before=X.pieces||0;const p0=curPuz();if(!p0)return;X.pieces=before+n;save();
+ const p=p0;const g=Math.min(9,puzGot(p));const done=XPUZ.filter(q=>before<q.to&&X.pieces>=q.to);try{checkOutfits()}catch(e){}const tg=(X.tier||{})[today()]||[];
+ setTimeout(()=>{showModal(`<div class="pzmod"><h2 style="margin:4px 0 2px">🧩 +${n} Puzzleteil${n>1?"e":""}!</h2><p class="mut sm" style="margin:0">${esc(why)} · „${esc(p.n)}“: ${g} / 9</p>
+  <div style="margin-top:12px">${puzPic(p,250,{got:g,nw:g-1})}</div>
+  <div class="cap3">${[0,1,2].map(i=>`<i class="${tg[i]?"on":""}">${PIECE_ICON}</i>`).join("")}</div><p class="mut sm" style="margin:4px 0 0">Heute ${tg.filter(Boolean).length} von 3 Teilen</p>
+  <button class="btn fire full" style="margin-top:14px" data-a="${done.length?"xdone":"closeModal"}" data-x="${done.length?done[0].k:""}">${done.length?"Puzzle fertig! 🎉":"Super!"}</button></div>`);try{confetti(60)}catch(e){}},400)};
+window.xDoneModal=function(k){const p=XPUZ.find(q=>q.k===k);const X=P.xmas;X.outfits=X.outfits||[];if(!X.outfits.includes(k)){X.outfits.push(k);save()}
+ showModal(`<div class="pzmod"><div style="margin:38px 0 10px">${avaHTML(Object.assign({},P.ava,{outfit:k,acc:""}),120)}</div><h2>${OUTFITS[k].ic} „${esc(p.n)}“ freigeschaltet!</h2><p class="mut">Du hast alle 9 Teile gesammelt.</p><button class="btn fire full" data-a="wearOutfit" data-x="${k}">Jetzt anziehen!</button><button class="btn ghost full" style="margin-top:8px" data-a="closeModal">Später</button></div>`);try{confetti(180)}catch(e){}
+ if(XPUZ.every(q=>(X.pieces||0)>=q.to)&&!X.main){X.main=1;P.coins+=1000;save();setTimeout(()=>{try{giveTrophy("xmas",null,"")}catch(e){}toast("💰 Hauptpreis: +1000 Münzen!")},2600)}};
+
+/* ---------- Puzzle-Seite (wie Duolingo) ---------- */
+VIEWS.xpz=()=>{const p=XPUZ.find(q=>q.k===V.pk)||XPUZ[0];const g=puzGot(p);const dn=g>=9;const S=Math.min(330,Math.max(220,(window.innerWidth||390)-70));
+ return `<div class="xpz"><button class="x" data-a="goXmas" aria-label="Schließen">✕</button>
+ <div class="peek"><span>${avaHTML(Object.assign({},P.ava,{outfit:p.k,acc:""}),130)}</span></div>
+ <div class="brd">${puzPic(p,S)}</div>
+ <div class="pbar"><i style="width:${g/9*100}%"></i><b>${g} / 9</b></div>
+ <h2>${dn?`Du hast das <em>${esc(p.n)}</em>-Outfit freigeschaltet! 🎉`:`Vervollständige dieses Puzzle, um das <em>${esc(p.n)}</em>-Outfit freizuschalten!`}</h2>
+ ${dn?"":`<button class="more" data-a="xmore2">MEHR TEILE HOLEN</button>`}
+ <button class="go" data-a="${dn?"wearOutfit":"xshow"}" data-x="${p.k}">${dn?(P.ava.outfit===p.k?"ANGEZOGEN ✓":"OUTFIT ANZIEHEN"):"OUTFIT ANZEIGEN"}</button></div>`};
+if(typeof NAVMAP!=="undefined")NAVMAP.xpz="home";
+Object.assign(ACT,{
+ xpuz:k=>{V={v:"xpz",pk:k};render()},
+ xmore2:()=>{V={v:"xmas",xmore:true};render()},
+ xshow:k=>{const p=XPUZ.find(q=>q.k===k);showModal(`<div class="pzmod"><div style="margin:44px 0 14px">${avaHTML(Object.assign({},P.ava,{outfit:k,acc:""}),130)}</div><h2>${OUTFITS[k].ic} ${esc(p.n)}${p.epic?` <span class="pill" style="background:#7b5cd6;color:#ffd84a">EPISCH</span>`:""}</h2><p class="mut">So siehst du damit aus! Sammle noch ${9-puzGot(p)} Teile, um es freizuschalten.</p><button class="btn full" data-a="closeModal">Okay</button></div>`)}
+});
+
+/* ---------- Hauptseite: Puzzles & „Mehr Teile holen“ ---------- */
+{const _vx=VIEWS.xmas;VIEWS.xmas=()=>{if(!isXmas())return _vx();let h=_vx();const X=P.xmas||{};const tg=(X.tier||{})[today()]||[];const n=tg.filter(Boolean).length;
+ /* Bonus-Bereich ersetzen: jetzt nur Infos, max. 3 Teile pro Tag */
+ const a=h.indexOf('<button class="xbtn o" data-a="xmore">');const b=h.indexOf('<div class="xsec" style="padding-top:22px">');
+ if(a>=0&&b>a){const more=`<button class="xbtn o" data-a="xmore">MEHR TEILE HOLEN</button>${V.xmore?`<div class="xhp" style="margin-top:12px"><span class="ic">🧩</span><div style="flex:1"><b>Heute: ${n} von 3 Teilen</b><div class="cap3" style="justify-content:flex-start">${[0,1,2].map(i=>`<i class="${tg[i]?"on":""}">${PIECE_ICON}</i>`).join("")}</div><div class="sm" style="color:#b7c5e0;margin-top:6px">${n>=3?"Du hast heute alle Teile! Morgen gibt es 3 neue. 🌙":`Noch ${TIERS.find((x,i)=>!tg[i])-lessonsToday()} ${TIERS.find((x,i)=>!tg[i])-lessonsToday()===1?"Lektion":"Lektionen"} bis zum nächsten Teil.`}</div></div></div>`:""}</div>`;h=h.slice(0,a)+more+h.slice(b)}
+ /* Gesamtzahl & Hauptpreis */
+ h=h.replace(/🧩 \d+ \/ \d+<\/span>/,`🧩 ${Math.min(xPieces(),xTotal())} / ${xTotal()}</span>`).replace(/Sammle alle \d+ Teile/,`Sammle alle ${xTotal()} Teile`).replace("Für dein Pokal-Regal + alle Outfits","1000 Münzen + Pokal für dein Regal").replace(/(<div class="xhp"><span class="ic">🌟<\/span>[\s\S]*?<i style="width:)[\d.]+%/,`$1${Math.min(100,xPieces()/xTotal()*100)}%`);
+ return h}}
+/* Truhe: keine Puzzleteile mehr (höchstens 3 pro Tag) */
 </script>
 
 </body>
